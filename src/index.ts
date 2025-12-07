@@ -17,4 +17,4 @@ server.use((_req, res) => {
   return res.status(404).json({message: '404 not found'});
 })
 
-server.listen(3000);
+server.listen(process.env.port || 3000);
