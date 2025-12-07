@@ -5,6 +5,7 @@ dotenv.config();
 import express, { Request } from "express";
 import { mailRouter } from "./route";
 
+const defaultPort = 3000;
 const server = express();
 
 // middlewares
@@ -17,4 +18,6 @@ server.use((_req, res) => {
   return res.status(404).json({message: '404 not found'});
 })
 
-server.listen(process.env.port || 3000);
+server.listen(process.env.port || defaultPort, () => {
+  console.log(`server listining ${process.env.port || defaultPort}`)
+});
